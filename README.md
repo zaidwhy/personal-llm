@@ -17,10 +17,11 @@
 
 A local-first, privacy-preserving personal memory + RAG engine - built once so future
 AI projects can import it instead of rebuilding memory, retrieval, and model routing
-from scratch. It is the shared kernel behind three downstream apps:
-[second-brain](https://github.com/zaidwhy/second-brain),
-[github-pr-agent](https://github.com/zaidwhy/github-pr-agent), and dreamos-command-bar (an
-Electron AI command bar, now archived and private).
+from scratch. Three downstream apps use it, each a different part:
+[second-brain](https://github.com/zaidwhy/second-brain) imports its memory and retrieval;
+dreamos-command-bar (an Electron AI command bar, now archived and private) calls its HTTP API
+for recall, answers and the agent; [github-pr-agent](https://github.com/zaidwhy/github-pr-agent)
+imports only the model router.
 
 Full design docs live in [`docs/`](docs/): [PRD](docs/PRD.md), [Technical Design](docs/TDD.md),
 [Architecture Blueprint](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md), [Competitor analysis](docs/COMPETITORS.md).
