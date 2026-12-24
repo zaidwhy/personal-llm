@@ -62,3 +62,22 @@ def test_ask_verify_true_surfaces_disagreement(store, vectors, router):
     assert answer.text == "Python"
     assert answer.disagreement is True
     assert answer.alternate_texts == ["Rust"]
+
+
+def test_ask_answers_when_a_fresh_unrelated_note_ranks_above_the_old_answer(store, vectors, router):
+    """Rank mixes in importance and recency, so the most similar chunk is not always the first one."""
+    ingest_text(
+        store, vectors, router,
+        text="passport renewal reference number is stored inside the blue folder",
+        doc_id="doc-old", source="passport.md", extract_kg=False,
+    )
+    ingest_text(store, vectors, router, text="buy oat milk", doc_id="doc-new", source="shopping.md", extract_kg=False)
+    with store._connect() as conn:
+        conn.execute("UPDATE memories SET created_at = '2020-01-01T00:00:00+00:00', importance = 0.1 WHERE source = 'passport.md'")
+        conn.execute("UPDATE memories SET importance = 1.0 WHERE source = 'shopping.md'")
+
+    answer = ask(store, vectors, router, "where is my passport number kept")
+
+    assert answer.sources[0].source == "shopping.md", "the unrelated note must rank first for this to test anything"
+    assert answer.grounded is True
+    assert "passport.md" in [s.source for s in answer.sources]

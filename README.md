@@ -1,12 +1,12 @@
 <picture>
 <source media="(max-width: 600px)" srcset=".github/plate-narrow.svg">
-<img src=".github/plate.svg" alt="Personal LLM: One memory kernel, sunk once and imported by three apps. 181 offline tests; answers with citations or refuses; keyless CI. Core strip: 60 commits over 18 weeks, Jul 2026 to Oct 2026." width="100%">
+<img src=".github/plate.svg" alt="Personal LLM: One memory kernel, sunk once and imported by three apps. 183 offline tests; answers with citations or refuses; keyless CI. Core strip: 60 commits over 18 weeks, Jul 2026 to Oct 2026." width="100%">
 </picture>
 
 # Personal LLM
 
 [![CI](https://github.com/zaidwhy/personal-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/zaidwhy/personal-llm/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-181%20passed%20offline-brightgreen)
+![Tests](https://img.shields.io/badge/tests-183%20passed%20offline-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -131,7 +131,7 @@ under 5 minutes with no API key.
 ```powershell
 & "venv\Scripts\python" -m pytest tests/ evals/ -q
 ```
-181 tests (173 in `tests/`, 8 in `evals/`), fully mocked - no API key, network, real model,
+183 tests (175 in `tests/`, 8 in `evals/`), fully mocked - no API key, network, real model,
 or real Tesseract binary required. `space/test_app.py` holds 7 more for the Space demo; they
 download real model weights, so they run by hand, not in CI. CI runs this on every push (keyless by design).
 

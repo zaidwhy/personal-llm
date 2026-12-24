@@ -1,5 +1,9 @@
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
 from personal_llm.memory.ingest import ingest_text
-from personal_llm.memory.retrieve import semantic_search
+from personal_llm.memory.retrieve import _recency_decay, semantic_search
 
 
 def test_semantic_search_ranks_relevant_chunk_first(store, vectors, router):
@@ -36,3 +40,9 @@ def test_semantic_search_touches_memory_access_count(store, vectors, router):
 def test_semantic_search_empty_store_returns_empty(store, vectors, router):
     results = semantic_search(store, vectors, router, "anything", k=5)
     assert results == []
+
+
+def test_recency_halves_after_one_half_life():
+    thirty_days_ago = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+
+    assert _recency_decay(thirty_days_ago, half_life_days=30) == pytest.approx(0.5, abs=1e-4)

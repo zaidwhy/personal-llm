@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 from datetime import datetime, timezone
 
 from pydantic import BaseModel
@@ -32,7 +31,7 @@ def _recency_decay(last_accessed_or_created: str, half_life_days: float) -> floa
     if ts.tzinfo is None:
         ts = ts.replace(tzinfo=timezone.utc)
     days = max(0.0, (datetime.now(timezone.utc) - ts).total_seconds() / 86400.0)
-    return math.exp(-days / half_life_days)
+    return 0.5 ** (days / half_life_days)
 
 
 def semantic_search(

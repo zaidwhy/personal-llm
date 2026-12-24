@@ -20,7 +20,7 @@ when nothing relevant is in memory rather than guessing.
 - Serve three different downstream apps (second-brain, github-pr-agent,
   dreamos-command-bar) through one stable public API, so a behavior change in the kernel
   cannot silently break a caller.
-- Run fully offline and keylessly in CI: 181 tests here, 381 across the kernel plus the
+- Run fully offline and keylessly in CI: 183 tests here, 383 across the kernel plus the
   three apps that import it, none needing a live model or a key.
 - Be measurable, not just demoed: an eval suite that proves retrieval quality, refusal
   correctness, and freedom from hallucination and prompt injection, not only that the
@@ -67,7 +67,7 @@ personal_llm (the importable package - engine.py builds it from settings)
 
 1. `ask(store, vectors, router, question)` calls `semantic_search()`, which embeds the
    question locally and queries ChromaDB for the nearest chunks.
-2. The top result's similarity is compared against `retrieval_min_similarity`. Below
+2. The highest similarity among the results is compared against `retrieval_min_similarity`. Below
    threshold - or nothing retrieved at all - the pipeline returns
    `"I don't have anything in memory about that."` immediately, `grounded=False`, and
    never calls a chat model. This is the honesty guarantee: the router is structurally

@@ -21,7 +21,7 @@ Rather than building six separate memory "systems," v0.1 maps the classic cognit
 
 ```
 rank_score = 0.6 * cosine_similarity + 0.2 * importance + 0.2 * recency_decay
-recency_decay = exp(-days_since_last_access / HALF_LIFE_DAYS)   # HALF_LIFE_DAYS default = 30
+recency_decay = 0.5 ** (days_since_last_access / HALF_LIFE_DAYS)   # HALF_LIFE_DAYS default = 30
 ```
 
 **Memory decay:** a scheduled `consolidate` job (run via CLI, later via a scheduler) lowers `importance` for memories not accessed in N days, and can soft-delete (mark `archived=true`, never hard-delete without user confirmation) memories below a floor threshold after a long period.

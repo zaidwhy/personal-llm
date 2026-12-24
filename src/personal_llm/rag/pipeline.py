@@ -48,7 +48,8 @@ def ask(
     settings = get_settings()
     chunks = semantic_search(store, vectors, router, question, k=k)
 
-    top_similarity = chunks[0].similarity if chunks else 0.0
+    # chunks are ordered by rank score, so the most similar one can sit below a fresh, important, unrelated one
+    top_similarity = max((c.similarity for c in chunks), default=0.0)
     if not chunks or top_similarity < settings.retrieval_min_similarity:
         store.log("system", "ask", {"question": question, "grounded": False})
         return Answer(text=NOT_IN_MEMORY, sources=[], grounded=False)
