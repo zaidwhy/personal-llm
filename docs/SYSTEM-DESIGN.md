@@ -20,8 +20,8 @@ when nothing relevant is in memory rather than guessing.
 - Serve three different downstream apps (second-brain, github-pr-agent,
   dreamos-command-bar) through one stable public API, so a behavior change in the kernel
   cannot silently break a caller.
-- Run fully offline and keylessly in CI: 183 tests here, 383 across the kernel plus the
-  three apps that import it, none needing a live model or a key.
+- Run fully offline and keylessly in CI: 185 tests here, 385 across the kernel plus the
+  three apps that use it, none needing a live model or a key.
 - Be measurable, not just demoed: an eval suite that proves retrieval quality, refusal
   correctness, and freedom from hallucination and prompt injection, not only that the
   code runs.

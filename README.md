@@ -1,16 +1,16 @@
 <picture>
 <source media="(max-width: 600px)" srcset=".github/plate-narrow.svg">
-<img src=".github/plate.svg" alt="Personal LLM: One memory kernel, sunk once and imported by three apps. 183 offline tests; answers with citations or refuses; keyless CI. Core strip: 60 commits over 18 weeks, Jul 2026 to Oct 2026." width="100%">
+<img src=".github/plate.svg" alt="Personal LLM: One memory kernel, sunk once and used by three apps. 185 offline tests; answers with citations or refuses; keyless CI. Core strip: 60 commits over 18 weeks, Jul 2026 to Oct 2026." width="100%">
 </picture>
 
 # Personal LLM
 
 [![CI](https://github.com/zaidwhy/personal-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/zaidwhy/personal-llm/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-183%20passed%20offline-brightgreen)
+![Tests](https://img.shields.io/badge/tests-185%20passed%20offline-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<img src="docs/answer-or-refuse.svg" alt="personal-llm in one picture: notes are chunked, embedded locally and stored in SQLite and ChromaDB. A question is ranked by 0.6 similarity plus 0.2 importance plus 0.2 recency. If the top-ranked hit has similarity below 0.25 the engine answers that it has nothing in memory; otherwise the router tries local Ollama, then Gemini, and returns an answer with cited sources. Three apps import this kernel." width="100%">
+<img src="docs/answer-or-refuse.svg" alt="personal-llm in one picture: notes are chunked, embedded locally and stored in SQLite and ChromaDB. A question is ranked by 0.6 similarity plus 0.2 importance plus 0.2 recency. If no hit has similarity of at least 0.25 the engine answers that it has nothing in memory; otherwise the router tries local Ollama, then Gemini, and returns an answer with cited sources. Three apps use this kernel, each a different part." width="100%">
 
 **Live demo:** [zaidwhys-personal-llm-demo.hf.space](https://zaidwhys-personal-llm-demo.hf.space)
 (Hugging Face Space, Retrieve tab needs no key; Ask needs your own free Gemini key).
@@ -133,7 +133,7 @@ Demo GIF coming soon. Until then, the Quickstart above reproduces the flow: `ing
 ```powershell
 & "venv\Scripts\python" -m pytest tests/ evals/ -q
 ```
-183 tests (175 in `tests/`, 8 in `evals/`), fully mocked - no API key, network, real model,
+185 tests (177 in `tests/`, 8 in `evals/`), fully mocked - no API key, network, real model,
 or real Tesseract binary required. `space/test_app.py` holds 7 more for the Space demo; they
 download real model weights, so they run by hand, not in CI. CI runs this on every push (keyless by design).
 
