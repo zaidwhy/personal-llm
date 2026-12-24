@@ -1,8 +1,8 @@
 """Central configuration, loaded from environment / .env via pydantic-settings.
 
-All persisted data lives under one absolute root (`NEXUS_DATA_DIR`, default
-`C:\\Users\\Asus\\projects\\ai-ecosystem\\data` - the ecosystem-level data dir, not
-personal-llm's own). Historically the db/chroma/workspace/voice paths were each their
+All persisted data lives under one absolute root: `NEXUS_DATA_DIR` if set, else the
+ecosystem-level data dir (`C:\\Users\\Asus\\projects\\ai-ecosystem\\data`) on the machine
+that has it, else `~/.personal-llm`. Historically the db/chroma/workspace/voice paths were each their
 own CWD-relative field ("./data/..."), which meant the exact same code produced a
 different store depending on which directory it was launched from - the direct cause of
 three diverged SQLite DBs and three diverged Chroma dirs. They are now read-only
@@ -19,7 +19,14 @@ from pathlib import Path
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-DEFAULT_DATA_ROOT = Path(r"C:\Users\Asus\projects\ai-ecosystem\data")
+ECOSYSTEM_DATA_ROOT = Path(r"C:\Users\Asus\projects\ai-ecosystem\data")
+
+
+def default_data_root() -> Path:
+    """The shared ecosystem store where it exists; a per-user folder on any other machine."""
+    if ECOSYSTEM_DATA_ROOT.is_dir():
+        return ECOSYSTEM_DATA_ROOT
+    return Path.home() / ".personal-llm"
 
 
 class Settings(BaseSettings):
@@ -57,7 +64,7 @@ class Settings(BaseSettings):
 
     @property
     def data_root(self) -> Path:
-        return Path(self.nexus_data_dir) if self.nexus_data_dir else DEFAULT_DATA_ROOT
+        return Path(self.nexus_data_dir) if self.nexus_data_dir else default_data_root()
 
     @property
     def personal_llm_data_dir(self) -> str:

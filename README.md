@@ -111,7 +111,8 @@ Or the FastAPI service:
 & "venv\Scripts\python" -m uvicorn personal_llm.interfaces.api:app --reload
 ```
 The HTTP gateway is CSRF-hardened: every request needs the `X-DreamOS-Token` header
-(value auto-created at `data/gateway_token` on first request), and anything carrying a
+(value auto-created on first request as `gateway_token` in the data folder, `~/.personal-llm`
+unless `NEXUS_DATA_DIR` is set; `personal-llm doctor` prints the path), and anything carrying a
 browser `Origin` header is rejected outright. The CLI and Streamlit UI use the engine
 in-process and need no token.
 
@@ -123,8 +124,8 @@ cited answer + the honest refusal on a question memory can't answer. Never fabri
 retrieval and citations were right and the refusal was clean, but 2 of 4 answers added a wrong
 paraphrase (e.g. inverting the 1.4 confidence gate), so it was not published. Record with a
 stronger model (a larger Ollama model or the Gemini tier). -->
-Demo GIF coming soon. Until then, the Quickstart above reproduces the full flow in
-under 5 minutes with no API key.
+Demo GIF coming soon. Until then, the Quickstart above reproduces the flow: `ingest` and
+`recall` need no API key; `ask` needs a free Gemini key or a local Ollama model.
 
 ## Tests
 

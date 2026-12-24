@@ -23,7 +23,7 @@ Follow the Quickstart in [README.md](README.md) (Python 3.12), then:
 & "venv\Scripts\python" -m pytest tests/ -q
 ```
 
-All 100 tests should pass before and after your change. CI runs the same command on
+All tests should pass before and after your change. CI runs the same command on
 every push and PR.
 
 ## Design context
