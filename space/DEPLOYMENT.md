@@ -41,6 +41,13 @@ git subtree pull --prefix=space space main -m "Merge Space-side changes"
 git subtree push --prefix=space space main
 ```
 
+Without the git remote, the same files go up with the Hugging Face CLI, from the repo root:
+```powershell
+hf upload zaidwhys/personal-llm-demo space . --repo-type space --exclude "__pycache__/*"
+```
+Then ask the live page a question. A 200 proves only that the page loads: it answered 200
+while every search on it failed (found 2026-12-27).
+
 ## Gotcha: sdk_version and websockets
 
 `README.md`'s `sdk_version` controls which `gradio` (and therefore `gradio-client`)
