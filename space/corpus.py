@@ -27,9 +27,9 @@ CORPUS = [
             "Personal LLM is a local-first memory and retrieval-augmented-generation "
             "kernel: ingest notes, retrieve them ranked by similarity, importance, and "
             "recency, and answer questions grounded in citations, refusing honestly "
-            "when nothing in memory supports an answer. It has 168 offline tests and "
+            "when nothing in memory supports an answer. It has 185 offline tests and "
             "is imported as a shared kernel by two other projects, second-brain and "
-            "github-pr-agent, bringing the total to 334 tests across the three. This "
+            "github-pr-agent, bringing the total to 385 tests across the three. This "
             "demo is running that exact kernel."
         ),
     },
@@ -74,9 +74,10 @@ CORPUS = [
     {
         "doc_id": "open-source",
         "text": (
-            "Three pull requests are merged into open source Python libraries "
-            "totalling roughly thirteen thousand four hundred stars: jd slash "
-            "tenacity pull request six hundred sixty eight fixed static typing for "
+            "Nine pull requests are merged into open source projects other people "
+            "run: Hugging Face transformers (two, one of them the DeepSeek-VL2 "
+            "model), sentence-transformers, mteb, AnyPS5 (two), tenacity, returns "
+            "and gqlalchemy. Three of them in detail: jd slash tenacity pull request six hundred sixty eight fixed static typing for "
             "retry decorated instance methods, dry python slash returns pull request "
             "two thousand four hundred eighty relaxed a parameter type from "
             "Coroutine to the broader Awaitable protocol, and memgraph slash "

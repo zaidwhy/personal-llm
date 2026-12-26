@@ -162,17 +162,21 @@ class OllamaProvider:
 
 
 class LocalEmbedder:
-    """Free, offline embeddings via sentence-transformers. Loaded lazily (slow import)."""
+    """Free, offline embeddings via sentence-transformers. Loaded lazily (slow import).
 
-    def __init__(self) -> None:
+    `device` is passed through ("cpu", "cuda"); None lets sentence-transformers choose.
+    """
+
+    def __init__(self, device: str | None = None) -> None:
         self._settings = get_settings()
+        self._device = device
         self._model = None
 
     def _get_model(self):
         if self._model is None:
             from sentence_transformers import SentenceTransformer
 
-            self._model = SentenceTransformer(self._settings.embedding_model)
+            self._model = SentenceTransformer(self._settings.embedding_model, device=self._device)
         return self._model
 
     def embed(self, texts: list[str]) -> list[list[float]]:

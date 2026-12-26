@@ -28,11 +28,11 @@ from __future__ import annotations
 #      `python app.py` / pytest working unchanged off-Space.
 #   2. At least one `@spaces.GPU`-decorated function, or the platform refuses to
 #      start the Space at all ("No @spaces.GPU function detected during startup").
-# This demo's embeddings are cheap enough not to need real GPU acceleration, so CUDA
-# is hidden from the process entirely (forces sentence-transformers onto CPU, which
-# also sidesteps ZeroGPU's requirement that CUDA only ever be touched inside a
-# decorated call) and `retrieve` below carries a no-op `@spaces.GPU` purely to
-# satisfy the platform's startup check.
+# This demo's embeddings are cheap enough not to need a GPU, so the embedder is put on
+# the CPU by name and nothing a visitor clicks goes through `spaces.GPU`: a wrapped call
+# starts a worker that initialises CUDA first, and with CUDA hidden (the line below)
+# that worker dies with "No CUDA GPUs are available". `_for_the_startup_check` is wrapped
+# and never called; it only satisfies rule 2.
 import os
 
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
@@ -61,14 +61,14 @@ _store = MemoryStore(str(_DATA_DIR / "space.db"))
 _vectors = VectorStore(str(_DATA_DIR / "space_chroma"))
 # One embedder, loaded once (sentence-transformers is slow to import) and shared by every
 # router below - chat_providers vary per visitor, the embedder never needs to.
-_embedder = LocalEmbedder()
+_embedder = LocalEmbedder(device="cpu")
 _ingest_router = ModelRouter(embedder=_embedder)  # no chat provider needed for ingestion
 
 for doc in CORPUS:
     ingest_text(_store, _vectors, _ingest_router, text=doc["text"], doc_id=doc["doc_id"], source="space-demo", extract_kg=False)
 
 
-def _retrieve(question: str) -> str:
+def retrieve(question: str) -> str:
     if not question.strip():
         return "Type a question above - try \"What did the TCMF benchmark find?\" or \"How many tests does personal-llm have?\""
     results = semantic_search(_store, _vectors, _ingest_router, question, k=3)
@@ -80,9 +80,12 @@ def _retrieve(question: str) -> str:
     return "\n\n---\n\n".join(lines)
 
 
-# Wrapping rather than decorating `_retrieve` directly keeps it callable/testable
-# without `spaces` installed (test_app.py runs off-Space, where `spaces` is None).
-retrieve = spaces.GPU(_retrieve) if spaces is not None else _retrieve
+def _for_the_startup_check() -> None:
+    """Never called; see rule 2 at the top of the file."""
+
+
+if spaces is not None:
+    spaces.GPU(_for_the_startup_check)
 
 
 def answer(question: str, gemini_key: str) -> str:
@@ -111,7 +114,7 @@ with gr.Blocks(title="Personal LLM - live demo") as demo:
     gr.Markdown(
         "# Personal LLM - live demo\n"
         "The same retrieval kernel behind [zaidwhy/personal-llm](https://github.com/zaidwhy/personal-llm) "
-        "(168 offline tests, 7 eval suites, all in CI) running against a small real corpus about "
+        "(185 offline tests, 7 eval suites, all in CI) running against a small real corpus about "
         "the author's own projects. **Retrieve** needs no key. **Ask** needs your own free Gemini key "
         "for the generation step only - retrieval and citations work identically either way."
     )
@@ -127,7 +130,7 @@ with gr.Blocks(title="Personal LLM - live demo") as demo:
         gr.Button("Ask").click(answer, inputs=[q2, key2], outputs=out2)
     gr.Markdown(
         "---\nSource: [personal-llm on GitHub](https://github.com/zaidwhy/personal-llm) · "
-        "[Zaid Ali Syed](https://zaidverse.vercel.app)"
+        "[Zaid Ali Syed](https://www.solstine.dev)"
     )
 
 if __name__ == "__main__":

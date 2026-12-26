@@ -14,7 +14,7 @@ license: mit
 # Personal LLM - live demo
 
 The retrieval kernel behind [zaidwhy/personal-llm](https://github.com/zaidwhy/personal-llm)
-(168 offline tests, 7 eval suites, all in CI), running against a small real corpus about
+(185 offline tests, 7 eval suites, all in CI), running against a small real corpus about
 the author's own projects.
 
 - **Retrieve** tab: semantic search with citations. No API key needed - embeddings are

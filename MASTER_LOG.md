@@ -132,3 +132,11 @@ Append-only. Newest entries at the bottom. Read just the tail for recent context
 - `docs/answer-or-refuse.svg`: hand-authored hero replacing the "Your Second Brain..." tagline. Shows rank (0.6 similarity + 0.2 importance + 0.2 recency), the 0.25 top-hit gate, Ollama-then-Gemini routing and the refusal path; every number read from `retrieve.py`, `config.py`, `router.py`.
 - Test count 168 -> 188 in README badge, README Tests section, `docs/SYSTEM-DESIGN.md` (fleet 334 -> 354) and `CLAUDE.md`. Verified: `pytest -q` 188 passed.
 - GitHub description rewritten (approved by Zaid).
+
+## 2026-12-27 - The Space demo answered no search: fixed in the source
+
+- Every search on the live Space ended in `RuntimeError: No CUDA GPUs are available`. `retrieve` was wrapped in `spaces.GPU`, so each click started a worker that initialises CUDA, in a process that hides CUDA from itself. A 200 from the page and from `/config` never showed it.
+- Now nothing a visitor clicks goes through that worker: a function that is never called satisfies the platform's startup check, and `LocalEmbedder(device="cpu")` names the device.
+- `space/test_app.py::test_no_visitor_action_goes_through_the_gpu_worker` stands in for the worker; it fails with the live error on the old code. `pytest space/test_app.py`: 8 passed.
+- Corpus and page text: 185 tests (was 168), 385 across the three apps (was 334), nine merged pull requests (was three), author link to www.solstine.dev.
+- Not live until the Space gets the push described in `space/DEPLOYMENT.md`.

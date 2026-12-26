@@ -60,3 +60,29 @@ def test_corpus_facts_are_present_and_ingested():
     for doc in CORPUS:
         result = app.retrieve(doc["text"][:60])
         assert doc["doc_id"] in result, f"{doc['doc_id']} did not retrieve for its own opening text"
+
+
+def test_no_visitor_action_goes_through_the_gpu_worker(monkeypatch):
+    """On the Space, a call wrapped by `spaces.GPU` starts a worker that needs a GPU this
+    app has hidden, and every search died with a RuntimeError. Stand in for that worker."""
+    import importlib
+    import types
+
+    wrapped = []
+
+    def gpu(fn):
+        wrapped.append(fn.__name__)
+
+        def worker(*args, **kwargs):
+            raise RuntimeError("No CUDA GPUs are available")
+
+        return worker
+
+    monkeypatch.setitem(sys.modules, "spaces", types.SimpleNamespace(GPU=gpu))
+    try:
+        on_space = importlib.reload(app)
+        assert wrapped, "the platform refuses to start without one wrapped function"
+        assert "civilizationos" in on_space.retrieve("What did the TCMF benchmark find?")
+    finally:
+        monkeypatch.undo()
+        importlib.reload(app)
